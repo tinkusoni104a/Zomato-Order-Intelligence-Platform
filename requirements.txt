@@ -1,18 +1,31 @@
-# Task 1: API (FastAPI with 6 endpoints)
+# Use the CPU-only PyTorch wheels (much smaller, no CUDA)
+--extra-index-url https://download.pytorch.org/whl/cpu
+
+# Data and ML stack
+numpy==1.26.4
+pandas==2.2.2
+scipy==1.13.1
+scikit-learn==1.5.1
+imbalanced-learn==0.12.3
+xgboost==2.1.1
+shap==0.46.0
+joblib==1.4.2
+torch==2.4.0+cpu
+
+# NLP and retrieval (RAG)
+transformers==4.44.2
+sentence-transformers==3.0.1
+chromadb==0.5.5
+rank-bm25==0.2.2
+langchain-text-splitters==0.2.4
+
+# Serving
 fastapi==0.111.0
 uvicorn[standard]==0.30.1
 pydantic==2.8.2
 
-# Core data and model stack (build_features, training, serving)
-numpy==1.26.4
-pandas==2.2.2
-scikit-learn==1.5.1
-scipy==1.13.1
-joblib==1.4.2
-
-# Tasks 4 and 5: logging, latency percentiles, drift (KS test, PSI)
-# Covered by numpy, pandas and scipy (scipy.stats.ks_2samp, np.percentile)
-
-# Task 1: tests/ with asserts
-pytest==8.3.2
+# FastAPI TestClient needs httpx (or httpx2)
 httpx==0.27.0
+
+# Tests
+pytest==8.3.2
