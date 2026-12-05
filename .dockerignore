@@ -1,0 +1,34 @@
+# Virtual environment (can be several GB)
+zoenv/
+venv/
+.venv/
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+
+# Secrets and local config
+.env
+.env.*
+
+# Git and editor files
+.git
+.gitignore
+.vscode/
+.idea/
+
+# Not needed at runtime
+# tests/
+# data/
+# docs/
+# reports/
+# experiments/
+# scripts/
+# *.md
+
+# Docker files themselves
+Dockerfile
+.dockerignore
+docker-compose.yml
