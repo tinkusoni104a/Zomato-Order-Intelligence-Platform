@@ -11,3 +11,16 @@ def home():
 @app.get("/health")
 def health():
     return {"status":"ok"}
+
+
+class ChatRequest(BaseModel):
+    question: str
+
+
+@app.post("/ask")
+def ask(req: ChatRequest):
+    try:
+        answer = ask_llm(req.question)
+        return {"answer": answer}
+    except Exception as e:
+        raise HTTPException(status_code=502, detail=f"LLM call failed: {type(e).__name__}")

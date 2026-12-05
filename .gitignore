@@ -1,0 +1,9 @@
+zoenv/
+venv/
+.venv/
+__pycache__/
+*.pyc
+.env
+.vscode/
+chroma_db/
+.cache/
