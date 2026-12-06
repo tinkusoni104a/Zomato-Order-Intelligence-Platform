@@ -1,9 +1,22 @@
+# Environments and packages
 zoenv/
 venv/
 .venv/
+
+# Python cache
 __pycache__/
 *.pyc
+.pytest_cache/
+
+# Secrets and local files
 .env
 .vscode/
+.idea/
+
+# Logs (keep the folder, not the content)
+logs/*.log
+logs/*.jsonl
+
+# Big generated data
 chroma_db/
 .cache/
