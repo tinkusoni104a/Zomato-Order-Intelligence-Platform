@@ -18,5 +18,5 @@ logs/*.log
 logs/*.jsonl
 
 # Big generated data
-chroma_db/
+chroma_store/
 .cache/
