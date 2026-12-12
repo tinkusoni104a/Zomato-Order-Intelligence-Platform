@@ -313,7 +313,7 @@ rep.add("\n## 15. Explanation with SHAP\n")
 rep.add(f"TreeExplainer on the XGBoost model" + ("" if best_name == xgb_name else " (fitted here because it is not the best approach)")
         + ". SHAP values are in log-odds (raw margin) units.\n")
 rep.add("Global importance, five features with the highest mean absolute SHAP value:\n")
-rep.table(["Rank", "Feature", "Mean |SHAP|"], [(i + 1, mean_abs.index[i], f"{mean_abs.iloc[i]:.4f}") for i in range(5)])
+rep.table(["Rank", "Feature", "Mean absolute SHAP"], [(i + 1, mean_abs.index[i], f"{mean_abs.iloc[i]:.4f}") for i in range(5)])
 order_idx = {"highest predicted risk": int(np.argmax(p_xgb)),
              "near the median risk": int(np.argsort(np.abs(p_xgb - np.median(p_xgb)))[0]),
              "lowest predicted risk": int(np.argmin(p_xgb))}
