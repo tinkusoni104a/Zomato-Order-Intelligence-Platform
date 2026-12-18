@@ -1,22 +1,53 @@
+
+# =====================================
 # Environments and packages
+# =====================================
 zoenv/
 venv/
 .venv/
 
+# =====================================
 # Python cache
+# =====================================
 __pycache__/
 *.pyc
 .pytest_cache/
 
+# =====================================
 # Secrets and local files
+# =====================================
 .env
+.env.*
+!.env.example
 .vscode/
 .idea/
 
+# =====================================
 # Logs (keep the folder, not the content)
+# =====================================
 logs/*.log
 logs/*.jsonl
 
+# =====================================
 # Big generated data
+# =====================================
 chroma_store/
 .cache/
+
+# =====================================
+# Downloaded AI models
+# =====================================
+models/
+AI-Models/
+huggingface/
+*.safetensors
+*.gguf
+*.pt
+*.pth
+
+# =====================================
+# Generated model files
+# =====================================
+*.onnx
+*.engine
+*.tflite

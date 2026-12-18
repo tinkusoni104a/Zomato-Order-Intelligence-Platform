@@ -1,0 +1,4 @@
+{
+ "retriever": "hybrid_rerank",
+ "threshold": 0.3
+}

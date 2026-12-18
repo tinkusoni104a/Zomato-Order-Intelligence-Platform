@@ -1,3 +1,4 @@
+
 # Virtual environment (can be several GB)
 zoenv/
 venv/
@@ -14,10 +15,27 @@ __pycache__/
 .env.*
 
 # Git and editor files
-.git
+.git/
 .gitignore
 .vscode/
 .idea/
+
+# AI models and Hugging Face cache
+models/
+AI-Models/
+huggingface/
+.cache/
+*.safetensors
+*.gguf
+*.bin
+*.pt
+*.pth
+*.onnx
+*.engine
+*.tflite
+
+# Vector database
+chroma_store/
 
 # Not needed at runtime
 # tests/
@@ -32,4 +50,3 @@ __pycache__/
 Dockerfile
 .dockerignore
 docker-compose.yml
-.env

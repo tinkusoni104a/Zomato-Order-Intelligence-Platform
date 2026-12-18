@@ -1,0 +1,10 @@
+[
+ {"question": "Do you deliver to London?", "type": "near-domain"},
+ {"question": "How many calories are in a chicken biryani?", "type": "near-domain"},
+ {"question": "Which restaurants are open on Diwali night?", "type": "near-domain"},
+ {"question": "Can I order a cake for next month's wedding anniversary?", "type": "near-domain"},
+ {"question": "What is the capital of France?", "type": "far-domain"},
+ {"question": "How do I bake sourdough bread at home?", "type": "far-domain"},
+ {"question": "Who won the cricket world cup in 2011?", "type": "far-domain"},
+ {"question": "Explain how photosynthesis works.", "type": "far-domain"}
+]

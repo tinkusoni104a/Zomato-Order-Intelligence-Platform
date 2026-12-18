@@ -1,0 +1,61 @@
+{
+ "instructions": "Read each answer and set human_accuracy to an integer from 1 (wrong) to 5 (fully correct), then rerun scripts/partD_assistant.py.",
+ "grades": [
+  {
+   "question_index": 1,
+   "question": "I never received the paneer roll I paid for, can I get compensated?",
+   "expected_policy": "Refunds for wrong or missing items are approved within 24 hours of delivery when the issue is reported in the app.",
+   "answer": "Yes, you can receive compensation if you have not received the paneer roll you paid for.",
+   "human_accuracy": null
+  },
+  {
+   "question_index": 2,
+   "question": "How long until my cancelled order's money comes back?",
+   "expected_policy": "An order cancelled before the restaurant accepts it is refunded in full to the original payment method within 5 to 7 working days.",
+   "answer": "The question asks how long until your cancelled order's money comes back. According to the provided policies, an order that is cancelled before the restaurant accepts it will be refunded in full within 5 to 7 working days. Additionally, if money is debited but the order is not placed, the amount is automatically reversed within 3 working days. Therefore, your cancelled order's money will come back within 8 working days.",
+   "human_accuracy": null
+  },
+  {
+   "question_index": 3,
+   "question": "The restaurant already started cooking and I cancelled, what do I get back?",
+   "expected_policy": "An order cancelled after preparation has started receives a refund of at most 50 percent of the food value.",
+   "answer": "If you cancel an order that has already started preparing, you will receive a refund of at most 50% of the food value.",
+   "human_accuracy": null
+  },
+  {
+   "question_index": 4,
+   "question": "My food came 40 minutes later than promised, do I get anything?",
+   "expected_policy": "If delivery exceeds the promised arrival time by more than 30 minutes, a delay credit of INR 75 is added to the wallet.",
+   "answer": "Yes, if your food was delivered 40 minutes after the promised arrival time, you would receive a delay credit of INR 75.",
+   "human_accuracy": null
+  },
+  {
+   "question_index": 5,
+   "question": "The delivery partner is not picking up calls",
+   "expected_policy": "If the rider cannot be reached for 10 minutes, support re-assigns the order to a new rider and informs the customer.",
+   "answer": "The delivery partner is not picking up calls because the policy states that contactless delivery does not allow for such calls.",
+   "human_accuracy": null
+  },
+  {
+   "question_index": 12,
+   "question": "I have two coupon codes, can both be applied to one order?",
+   "expected_policy": "Only one promo code can be applied to an order; stacking codes is not allowed.",
+   "answer": "Yes, both coupon codes can be applied to one order as per the provided policies.",
+   "human_accuracy": null
+  },
+  {
+   "question_index": 14,
+   "question": "Which form is used for ZF-330 disputes?",
+   "expected_policy": "Restaurant partners dispute a cancellation by submitting form ZF-330 within 48 hours of the cancellation.",
+   "answer": "The form used for ZF-330 disputes is ZF-330.",
+   "human_accuracy": null
+  },
+  {
+   "question_index": 16,
+   "question": "Do Gold members pay delivery fee on a 250 rupee order from a restaurant 3 km away?",
+   "expected_policy": "Gold members get free delivery on orders above INR 199 within 5 km of the restaurant.",
+   "answer": "Gold members do not receive a free delivery fee on an order exceeding INR 199 within 5 km of the restaurant.",
+   "human_accuracy": null
+  }
+ ]
+}
