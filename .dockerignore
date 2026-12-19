@@ -12,16 +12,19 @@ __pycache__/
 
 # Secrets and local config
 .env
+.env copy
 .env.*
 
 # Git and editor files
 .git/
 .gitignore
+.gitignore copy
 .vscode/
 .idea/
 
 # AI models and Hugging Face cache
-models/
+#models/
+!models/*.pt
 AI-Models/
 huggingface/
 .cache/

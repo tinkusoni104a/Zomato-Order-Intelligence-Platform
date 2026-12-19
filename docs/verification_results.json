@@ -1,0 +1,25 @@
+{
+ "api_checks_exit": 0,
+ "docker": "not run",
+ "gates_pass_exit": 0,
+ "gates_fail_exit": 1,
+ "latency": {
+  "count": 200,
+  "mean_ms": 78.288,
+  "p50_ms": 69.526,
+  "p95_ms": 131.649,
+  "p99_ms": 175.795
+ },
+ "counter": {
+  "total_predictions": 200,
+  "total_errors": 0,
+  "by_endpoint": {
+   "/predict/eta": 100,
+   "/predict/cancel-risk": 100
+  }
+ },
+ "gauge": {
+  "share_flagged_last_100_cancel_risk": 0.13,
+  "window_size": 100
+ }
+}

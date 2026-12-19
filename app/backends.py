@@ -20,16 +20,15 @@ from pathlib import Path
 
 import numpy as np
 
-try:  # settings may live in .env; real environment variables win
+try:                                                   # settings may live in .env; real environment variables win
     from dotenv import load_dotenv
     load_dotenv(Path(__file__).resolve().parents[1] / ".env")
 except ImportError:
     pass
+_hf_home = os.environ.get("HF_HOME")                  # where Hugging Face stores the downloaded models
+if _hf_home and not Path(_hf_home).is_absolute():
+    os.environ["HF_HOME"] = str(Path(__file__).resolve().parents[1] / _hf_home)
 
-HF_HOME = os.getenv(
-    "HF_HOME",
-    r"C:\Soni\AI-ML IIT Patna\AI-Models\HuggingFace"
-)
 
 EMBED_MODEL = os.getenv("PARTD_EMBED_MODEL", "sentence-transformers/all-MiniLM-L6-v2")
 CROSS_MODEL = os.getenv("PARTD_CROSS_MODEL", "cross-encoder/ms-marco-MiniLM-L-6-v2")
@@ -56,7 +55,6 @@ def content_tokens(text: str) -> list[str]:
 # Real backends
 # ---------------------------------------------------------------------------------------
 class RealEmbedder:
-
     def __init__(self, name: str):
         from sentence_transformers import SentenceTransformer
         self.name, self.model, self.is_stub = name, SentenceTransformer(name), False
@@ -69,7 +67,6 @@ class RealEmbedder:
 
 
 class RealCrossEncoder:
-
     def __init__(self, name: str):
         from sentence_transformers import CrossEncoder
         self.name, self.model, self.is_stub = name, CrossEncoder(name), False
@@ -79,7 +76,6 @@ class RealCrossEncoder:
 
 
 class RealLLM:
-
     def __init__(self, name: str):
         import torch
         from transformers import AutoModelForCausalLM, AutoTokenizer
@@ -88,7 +84,7 @@ class RealLLM:
         self.model = AutoModelForCausalLM.from_pretrained(name)
         self.model.eval()
 
-    def chat(self, messages: list[dict], max_new_tokens: int=64) -> str:
+    def chat(self, messages: list[dict], max_new_tokens: int = 64) -> str:
         """Deterministic greedy decoding (do_sample=False; no temperature is passed)."""
         # transformers 5.x returns a BatchEncoding by default, so ask for a dict and unpack it into generate().
         inputs = self.tokenizer.apply_chat_template(messages, add_generation_prompt=True, return_dict=True,
@@ -154,7 +150,7 @@ class StubLLM:
     """Rule-based stand-in for the language model. It recognises the four prompt types by their role line."""
     name, is_stub = "stub-rules", True
 
-    def chat(self, messages: list[dict], max_new_tokens: int=64) -> str:
+    def chat(self, messages: list[dict], max_new_tokens: int = 64) -> str:
         text = messages[-1]["content"]
         if "security classifier" in text:
             return self._security(text)
@@ -219,7 +215,7 @@ def _load(kind: str, real_factory, stub_factory):
     if BACKEND != "stub":
         try:
             obj = real_factory()
-        except Exception as exc:  # noqa: BLE001 - report and fall back
+        except Exception as exc:                                  # noqa: BLE001 - report and fall back
             if BACKEND == "real":
                 raise
             print(f"[backends] WARNING: real {kind} unavailable ({type(exc).__name__}: {str(exc)[:80]}); using the offline stub.")

@@ -1,53 +1,30 @@
-
-# =====================================
 # Environments and packages
-# =====================================
 zoenv/
 venv/
 .venv/
 
-# =====================================
 # Python cache
-# =====================================
 __pycache__/
 *.pyc
 .pytest_cache/
 
-# =====================================
 # Secrets and local files
-# =====================================
 .env
-.env.*
-!.env.example
+.env copy
+README copy.md
+.gitignore copy
 .vscode/
 .idea/
 
-# =====================================
-# Logs (keep the folder, not the content)
-# =====================================
+# Prediction logs and other logs (the folder itself is kept by logs/.gitkeep)
 logs/*.log
 logs/*.jsonl
 
-# =====================================
-# Big generated data
-# =====================================
+# Persisted Chroma collection (rebuilt by scripts/partD_build_index.py)
 chroma_store/
+
+# Big generated data
 .cache/
 
-# =====================================
-# Downloaded AI models
-# =====================================
-models/
-AI-Models/
-huggingface/
-*.safetensors
-*.gguf
-*.pt
-*.pth
-
-# =====================================
-# Generated model files
-# =====================================
-*.onnx
-*.engine
-*.tflite
+# Downloaded Hugging Face models (Part D); never commit
+hf_cache/
