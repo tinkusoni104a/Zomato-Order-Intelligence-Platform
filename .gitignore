@@ -1,5 +1,6 @@
 # Environments and packages
 zoenv/
+zoenv312/
 venv/
 .venv/
 
