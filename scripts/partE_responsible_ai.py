@@ -255,10 +255,12 @@ rep.add(f"Thresholds come from the Part B Stage 2 cost sweep on out-of-fold trai
         f"costs a confirmation message (INR {COST_FP:.0f}, missed cancellation INR {COST_FN:.0f}); the upper threshold ({t_high:.2f}) is the cost-minimising threshold when a false alarm "
         f"costs a human call, **assumed to be INR {COST_CALL:.0f}** (an assumption, not a given). Volumes are measured on the test set per 1,000 orders.\n")
 rep.table(["Band", "Predicted probability", "Action", "Orders per 1,000", "Share cancelled in band", "Action cost (INR per 1,000)", "Cancellation loss at risk (INR per 1,000)"], band_rows)
+# rep.add(f"**Cost implication:** the two action bands touch {share_orders:.1%} of orders and hold {share_canc:.1%} of all cancellations, and the policy spends INR {tot_action:,.0f} per 1,000 orders on actions. "
+#         f"The INR {tot_loss:,.0f} per 1,000 of cancellation loss in the table is an upper bound on what the actions can avoid; the low band still carries "
+#         f"{band_c[0]} cancellations ({band_c[0] / max(sum(band_c), 1):.1%}) that no action reaches, so it must be monitored.\n")
 rep.add(f"**Cost implication:** the two action bands touch {share_orders:.1%} of orders and hold {share_canc:.1%} of all cancellations, and the policy spends INR {tot_action:,.0f} per 1,000 orders on actions. "
-        f"The INR {tot_loss:,.0f} per 1,000 of cancellation loss in the table is an upper bound on what the actions can avoid; the low band still carries "
-        f"{band_c[0]} cancellations ({band_c[0] / max(sum(band_c), 1):.1%}) that no action reaches, so it must be monitored.\n")
-
+        f"The total cancellation loss at risk is INR {tot_loss:,.0f} per 1,000 orders. Individual band values in the table are rounded independently, so their displayed sum may differ slightly from this total. "
+        f"The low band still carries {band_c[0]} cancellations ({band_c[0] / max(sum(band_c), 1):.1%} of all cancellations), equivalent to approximately {band_c[0] / len(y_can) * 1000:.0f} per 1,000 orders; these receive no action and must be monitored.\n")
 # =========================================================================================
 # Model cards
 # =========================================================================================

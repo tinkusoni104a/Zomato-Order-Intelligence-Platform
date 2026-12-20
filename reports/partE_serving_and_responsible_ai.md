@@ -28,10 +28,10 @@ Every prediction request writes one JSON line to `logs/predictions.jsonl` (gitig
 
 | 200 simulated requests | Latency (ms) |
 |---|---|
-| Mean | 78.288 |
-| P50 | 69.526 |
-| P95 | 131.649 |
-| P99 | 175.795 |
+| Mean | 64.139 |
+| P50 | 59.521 |
+| P95 | 90.734 |
+| P99 | 119.345 |
 
 ## 5. Drift detection
 
@@ -146,5 +146,5 @@ Thresholds come from the Part B Stage 2 cost sweep on out-of-fold training predi
 | Medium | 0.10 to below 0.32 | Proactive confirmation message | 155 | 15.6% | 2,327 | 2,910 |
 | High | 0.32 and above | Human support call | 26 | 57.4% | 1,530 | 1,756 |
 
-**Cost implication:** the two action bands touch 18.1% of orders and hold 59.2% of all cancellations, and the policy spends INR 3,857 per 1,000 orders on actions. The INR 7,876 per 1,000 of cancellation loss in the table is an upper bound on what the actions can avoid; the low band still carries 64 cancellations (40.8%) that no action reaches, so it must be monitored.
+**Cost implication:** the two action bands touch 18.1% of orders and hold 59.2% of all cancellations, and the policy spends INR 3,857 per 1,000 orders on actions. The total cancellation loss at risk is INR 7,876 per 1,000 orders. Individual band values in the table are rounded independently, so their displayed sum may differ slightly from this total. The low band still carries 64 cancellations (40.8% of all cancellations), equivalent to approximately 27 per 1,000 orders; these receive no action and must be monitored.
 

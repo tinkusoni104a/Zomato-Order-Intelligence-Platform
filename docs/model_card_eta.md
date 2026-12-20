@@ -7,7 +7,7 @@ pay, penalties or performance management.
 ## Model
 `Lasso` in a scikit-learn pipeline whose first step is `build_features` (restaurant join, hour and peak flag, cyclical hour,
 restaurant frequency encoding, interactions, distance band), then imputation, scaling and one-hot encoding. Chosen by cross-validated RMSE
-(run FINAL in `experiments/experiment_log.csv`, FINAL row). Model file about 3.8 KB.
+(run FINAL in `experiments/experiment_log.csv`, FINAL row). Model file about 3.5 KB.
 
 ## Training data
 `data/train.csv`: 9,568 synthetic orders (January to April 2026, five cities, 240 restaurants); the test set has 2,392 orders.
