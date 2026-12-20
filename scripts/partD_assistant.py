@@ -316,7 +316,12 @@ comp_rows = []
 for i, (g, a, j) in enumerate(zip(golden, answers, judged)):
     hit = ranks[best][i] is not None and ranks[best][i] <= 3
     acc = j["scores"]["accuracy"]
-    stage = "retrieval" if not hit else "guardrail" if a["refused"] else "generation" if (acc is not None and acc <= 2) else "-"
+    poor = acc is not None and acc <= 2
+    stage = (
+        "retrieval" if not hit else
+        "guardrail" if a["refused"] else
+        "generation"
+    ) if poor else "-"
     comp_rows.append((i + 1, g["question"], "yes" if hit else "no", "refused" if a["refused"] else "answered", "n/a" if acc is None else acc, stage))
 rep.add("Component-wise failure table (retrieval hit at 3 uses the best retriever; the last column names the first stage that failed for a poor answer, accuracy 2 or lower):\n")
 rep.table(["#", "Question", "Retrieval hit at 3", "Threshold guardrail", "Judge accuracy", "Failed stage"], comp_rows)
@@ -357,7 +362,7 @@ human = {
     e["question_index"]: e["human_accuracy"]
     for e in json.loads(grades_path.read_text())["grades"]
 }
-rep.add("### Human grading of 8 answers\\n")
+rep.add("### Human grading of 8 answers\n")
 
 # Human grading completion is independent of automated judge validity.
 if (
@@ -392,12 +397,12 @@ if (
             f"Human grading complete for **{len(human)} answers**. "
             f"Automated comparison available for **{len(valid_indices)} valid judge results**. "
             f"Mean absolute difference: **{np.mean(diffs):.3f}** points; "
-            f"share within one point: **{np.mean([d <= 1 for d in diffs]):.1%}**.\\n"
+            f"share within one point: **{np.mean([d <= 1 for d in diffs]):.1%}**.\n"
         )
     else:
         rep.add(
             f"Human grading complete for **{len(human)} answers**. "
-            "Automated comparison unavailable because none of the selected judge results were valid.\\n"
+            "Automated comparison unavailable because none of the selected judge results were valid.\n"
         )
 
     status = "complete"
@@ -406,7 +411,7 @@ else:
     rep.add(
         "**PENDING: human grades are missing or invalid.** "
         "Set human_accuracy to an integer from 1 to 5 for all 8 entries "
-        "in data/human_grades.json.\\n"
+        "in data/human_grades.json.\n"
     )
     status = "PENDING"
 

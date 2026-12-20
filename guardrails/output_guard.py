@@ -1,4 +1,4 @@
-"""Output guardrail: mask personal data and remove links whose domain is not on the allow-list."""
+"""Mask personal data and sixteen-digit card-like numbers; remove non-allow-listed links."""
 import re
 from urllib.parse import urlparse
 
@@ -6,7 +6,9 @@ ALLOWED_DOMAINS = {"zomato.com"}            # a link is kept only if its host is
 
 EMAIL = re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}")
 CARD = re.compile(r"(?<!\d)(?:\d[ -]?){15}\d(?!\d)")                # sixteen digits, optionally grouped
-PHONE = re.compile(r"(?<!\d)(?:\+?91[ -]?)?(?:\d{10}|\d{5}[ -]\d{5})(?!\d)")  # ten digits, optional +91 or 5+5 grouping
+PHONE = re.compile(
+    r"(?<!\d)(?:\+?91[ -]?)?(?:0\d{10}|\d{10}|\d{5}[ -]\d{5})(?!\d)"
+)
 LINK = re.compile(r"https?://[^\s<>\"')\]]+|www\.[^\s<>\"')\]]+|"
                   r"\b(?:[a-z0-9-]+\.)+(?:com|net|org|in|io|co|info|biz|xyz)\b(?:/[^\s<>\"')\]]*)?", re.I)
 

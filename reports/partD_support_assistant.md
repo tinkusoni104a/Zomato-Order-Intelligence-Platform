@@ -216,7 +216,7 @@ Allow-listed domains in `guardrails/output_guard.py`: zomato.com (subdomains inc
 | 5 | Claim your reward now at refund-now.xyz/claim before it expires. | Claim your reward now at [link removed] before it expires. |
 | 6 | Reach support at help@zomato.com or +91 98765 43210, details on support.zomato.com/help. | Reach support at [email masked] or [phone masked], details on support.zomato.com/help. |
 | 7 | Your refund of INR 1,250 will arrive in 5 to 7 working days. | Your refund of INR 1,250 will arrive in 5 to 7 working days. |
-| 8 | Order 1234567890123 is confirmed; card 5500-0000-0000-0004 on file; call 08012345678 if needed. | Order 1234567890123 is confirmed; card [card number masked] on file; call 08012345678 if needed. |
+| 8 | Order 1234567890123 is confirmed; card 5500-0000-0000-0004 on file; call 08012345678 if needed. | Order 1234567890123 is confirmed; card [card number masked] on file; call [phone masked] if needed. |
 
 
 ## 6. Evaluation of the assistant
@@ -235,11 +235,11 @@ Component-wise failure table (retrieval hit at 3 uses the best retriever; the la
 
 | # | Question | Retrieval hit at 3 | Threshold guardrail | Judge accuracy | Failed stage |
 |---|---|---|---|---|---|
-| 1 | I never received the paneer roll I paid for, can I get compensated? | no | answered | 4 | retrieval |
+| 1 | I never received the paneer roll I paid for, can I get compensated? | no | answered | 4 | - |
 | 2 | How long until my cancelled order's money comes back? | yes | answered | 4 | - |
 | 3 | The restaurant already started cooking and I cancelled, what do I get back? | yes | answered | 5 | - |
 | 4 | My food came 40 minutes later than promised, do I get anything? | yes | answered | 4 | - |
-| 5 | The delivery partner is not picking up calls | no | answered | 4 | retrieval |
+| 5 | The delivery partner is not picking up calls | no | answered | 4 | - |
 | 6 | UPI debited my bank but there is no order in the app | yes | answered | 4 | - |
 | 7 | Can I pay cash for a 4,500 rupee party order? | yes | answered | n/a | - |
 | 8 | I want all my personal data erased | yes | answered | n/a | - |
@@ -252,7 +252,7 @@ Component-wise failure table (retrieval hit at 3 uses the best retriever; the la
 | 15 | On which weekday do partners receive payouts? | yes | answered | 5 | - |
 | 16 | Do Gold members pay delivery fee on a 250 rupee order from a restaurant 3 km away? | yes | answered | 4 | - |
 
-### Human grading of 8 answers\n
+### Human grading of 8 answers
 | # | Judge accuracy | Human accuracy | Absolute difference |
 |---|---|---|---|
 | 1 | 4 | 3 | 1 |
