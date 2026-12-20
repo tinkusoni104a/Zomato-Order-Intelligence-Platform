@@ -1,6 +1,6 @@
 # Part B, Stage 1: delivery-time (ETA) model
 
-Environment: scikit-learn 1.5.1, XGBoost 2.1.1, pandas 2.2.2. Training rows 9,568, test rows 2,392. data/train.csv SHA-256: `6562cc15e32b27fb224cf0a0f5969257d14c6c5bbd044721afbdfeaa6167a411`.
+Environment: scikit-learn 1.5.1, XGBoost 3.4.1, pandas 3.0.6. Training rows 9,568, test rows 2,392. data/train.csv SHA-256: `6562cc15e32b27fb224cf0a0f5969257d14c6c5bbd044721afbdfeaa6167a411`.
 
 ## 1. Problem framing
 
@@ -169,7 +169,7 @@ The ETA validation split is defined once (`eta_validation_split`: 80/20 random s
 
 The out-of-bag and validation R-squared are close (0.0011 apart), so the out-of-bag estimate is a trustworthy stand-in for held-out performance.
 
-**XGBoost** with early stopping (patience 50) on the same validation split: best iteration = **139** (zero-based; 140 trees), validation RMSE 5.4947 min. Early stopping is used only for this fit, never inside a cross-validated estimator.
+**XGBoost** with early stopping (patience 50) on the same validation split: best iteration = **142** (zero-based; 143 trees), validation RMSE 5.5276 min. Early stopping is used only for this fit, never inside a cross-validated estimator.
 
 Five most important random-forest features:
 
@@ -194,10 +194,10 @@ Protocol: 5-fold cross-validation (shuffle, seed 42) on the training set picks h
 | R05 | ElasticNet | 5.4065 | 0.1681 | 5.4145 |
 | R01 | LinearRegression | 5.4077 | 0.167 | 5.4197 |
 | R03 | Ridge | 5.4077 | 0.1673 | 5.4191 |
-| R13 | XGBRegressor | 5.5374 | 0.1951 | 5.4919 |
-| R09 | XGBRegressor | 5.5441 | 0.2034 | 5.4773 |
-| R07 | XGBRegressor | 5.5454 | 0.1873 | 5.4947 |
-| R12 | XGBRegressor | 5.5474 | 0.1882 | 5.5035 |
+| R13 | XGBRegressor | 5.544 | 0.1849 | 5.5285 |
+| R12 | XGBRegressor | 5.5451 | 0.1892 | 5.5157 |
+| R09 | XGBRegressor | 5.5463 | 0.1934 | 5.525 |
+| R14 | XGBRegressor | 5.552 | 0.187 | 5.5056 |
 
 Chosen: **R04** (Lasso), lowest cross-validated RMSE (5.4047). Parameters: `{"alpha": 0.01}`.
 
@@ -250,8 +250,8 @@ Orders with no known distance are the weak spot (RMSE 14.1 min, about 2.5 times 
 | Item | Value |
 |---|---|
 | File | `models/eta_pipeline.joblib` |
-| Size | 3.8 KB (0.004 MB; limit 25 MB) |
-| SHA-256 | `1550866c7fd21d33a85cdb223ac93a6e261844561c8e3385707ad5aa8f8f6b51` |
+| Size | 3.5 KB (0.003 MB; limit 25 MB) |
+| SHA-256 | `8e77bd373c953c674513304d1125c46bf5f53697d682aedd55176e7c43a22673` |
 | Check | reloaded and used to predict five rows of `data/test.csv` |
 
 **Security:** a joblib/pickle model file can run arbitrary code when loaded, so never load a model file from an untrusted source.
