@@ -254,5 +254,21 @@ Component-wise failure table (retrieval hit at 3 uses the best retriever; the la
 
 ### Human grading of 8 answers
 
-**PENDING: the 8 answers have not been graded by hand yet.** Open `data/human_grades.json`, read each answer against the expected policy, set `human_accuracy` (1 to 5) for all 8 entries and rerun this script; the mean absolute difference and the share within one point will then appear here. Questions to grade: 1, 2, 3, 4, 5, 12, 14, 16.
+**COMPLETE:** All 8 answers have valid human grades.
+
+- Human accuracy average: 2.50/5
+- Valid automated judge comparisons: 7
+- Mean absolute difference: 2.29 points
+- Within one point: 2/7 (28.6%)
+- Excluded from comparison: 1 answer (Q2), because its automated judge score was unavailable.
+
+| Question | Human accuracy | Judge accuracy | Absolute difference |
+|---|---:|---:|---:|
+| 1 | 3 | 5 | 2 |
+| 3 | 5 | 5 | 0 |
+| 4 | 5 | 4 | 1 |
+| 5 | 1 | 4 | 3 |
+| 12 | 1 | 5 | 4 |
+| 14 | 2 | 5 | 3 |
+| 16 | 1 | 4 | 3 |
 

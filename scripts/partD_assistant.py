@@ -1,3 +1,5 @@
+
+
 """Part D: ticket triage, retrieval, grounded answers, guardrails and evaluation of the support assistant.
 
 Run from the repository root:   python scripts/partD_assistant.py
@@ -322,22 +324,90 @@ rep.table(["#", "Question", "Retrieval hit at 3", "Threshold guardrail", "Judge 
 # human grading: the student grades 8 answers by hand in data/human_grades.json
 picked = sorted(random.Random(42).sample(range(16), 8))
 grades_path = Path("data/human_grades.json")
-old = {e["question_index"]: e.get("human_accuracy") for e in json.loads(grades_path.read_text())["grades"]} if grades_path.exists() else {}
-grades_path.write_text(json.dumps({
-    "instructions": "Read each answer and set human_accuracy to an integer from 1 (wrong) to 5 (fully correct), then rerun scripts/partD_assistant.py.",
-    "grades": [{"question_index": i + 1, "question": golden[i]["question"], "expected_policy": by_doc[golden[i]["expected_doc_id"]]["text"],
-                "answer": answers[i]["answer"], "human_accuracy": old.get(i + 1)} for i in picked]}, indent=1), encoding="utf-8")
-human = {e["question_index"]: e["human_accuracy"] for e in json.loads(grades_path.read_text())["grades"]}
-rep.add("### Human grading of 8 answers\n")
-if all(isinstance(v, int) and 1 <= v <= 5 for v in human.values()) and all(judged[i - 1]["valid"] for i in human):
-    diffs = [abs(human[i] - judged[i - 1]["scores"]["accuracy"]) for i in human]
-    rep.table(["#", "Judge accuracy", "Human accuracy", "Absolute difference"], [(i, judged[i - 1]["scores"]["accuracy"], human[i], abs(human[i] - judged[i - 1]["scores"]["accuracy"])) for i in human])
-    rep.add(f"Mean absolute difference between my scores and the judge's: **{np.mean(diffs):.3f}** points; share within one point: **{np.mean([d <= 1 for d in diffs]):.1%}**.\n")
+old = {
+    e["question_index"]: e.get("human_accuracy")
+    for e in json.loads(grades_path.read_text())["grades"]
+} if grades_path.exists() else {}
+
+grades_path.write_text(
+    json.dumps(
+        {
+            "instructions": (
+                "Read each answer and set human_accuracy to an integer "
+                "from 1 (wrong) to 5 (fully correct), then rerun "
+                "scripts/partD_assistant.py."
+            ),
+            "grades": [
+                {
+                    "question_index": i + 1,
+                    "question": golden[i]["question"],
+                    "expected_policy": by_doc[golden[i]["expected_doc_id"]]["text"],
+                    "answer": answers[i]["answer"],
+                    "human_accuracy": old.get(i + 1),
+                }
+                for i in picked
+            ],
+        },
+        indent=1,
+    ),
+    encoding="utf-8",
+)
+
+human = {
+    e["question_index"]: e["human_accuracy"]
+    for e in json.loads(grades_path.read_text())["grades"]
+}
+rep.add("### Human grading of 8 answers\\n")
+
+# Human grading completion is independent of automated judge validity.
+if (
+    len(human) == 8
+    and all(isinstance(v, int) and 1 <= v <= 5 for v in human.values())
+):
+    valid_indices = [
+        i for i in human
+        if judged[i - 1]["valid"]
+    ]
+
+    if valid_indices:
+        diffs = [
+            abs(human[i] - judged[i - 1]["scores"]["accuracy"])
+            for i in valid_indices
+        ]
+
+        rep.table(
+            ["#", "Judge accuracy", "Human accuracy", "Absolute difference"],
+            [
+                (
+                    i,
+                    judged[i - 1]["scores"]["accuracy"],
+                    human[i],
+                    abs(human[i] - judged[i - 1]["scores"]["accuracy"]),
+                )
+                for i in valid_indices
+            ],
+        )
+
+        rep.add(
+            f"Human grading complete for **{len(human)} answers**. "
+            f"Automated comparison available for **{len(valid_indices)} valid judge results**. "
+            f"Mean absolute difference: **{np.mean(diffs):.3f}** points; "
+            f"share within one point: **{np.mean([d <= 1 for d in diffs]):.1%}**.\\n"
+        )
+    else:
+        rep.add(
+            f"Human grading complete for **{len(human)} answers**. "
+            "Automated comparison unavailable because none of the selected judge results were valid.\\n"
+        )
+
     status = "complete"
+
 else:
-    rep.add("**PENDING: the 8 answers have not been graded by hand yet.** Open `data/human_grades.json`, read each answer against the expected "
-            "policy, set `human_accuracy` (1 to 5) for all 8 entries and rerun this script; the mean absolute difference and the share within "
-            f"one point will then appear here. Questions to grade: {', '.join(str(i + 1) for i in picked)}.\n")
+    rep.add(
+        "**PENDING: human grades are missing or invalid.** "
+        "Set human_accuracy to an integer from 1 to 5 for all 8 entries "
+        "in data/human_grades.json.\\n"
+    )
     status = "PENDING"
 
 print(f"Backends: {backend_summary()}")
