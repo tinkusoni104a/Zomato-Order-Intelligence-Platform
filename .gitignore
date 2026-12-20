@@ -12,6 +12,7 @@ __pycache__/
 .env
 .env copy
 main copy.py
+partD_support_assistant_backup.md
 README copy.md
 .gitignore copy
 .vscode/
